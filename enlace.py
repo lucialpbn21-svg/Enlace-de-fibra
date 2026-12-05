@@ -6,7 +6,7 @@ import matplotlib.pyplot as plt
 def perdidas_totales(longitud_km, atenuacion_db_km, n_conectores=2,
                      perdida_conector_db=0.5, n_empalmes=0,
                      perdida_empalme_db=0.1):
-    """Pérdidas totales del enlace en dB."""
+    
     return (longitud_km * atenuacion_db_km
             + n_conectores * perdida_conector_db
             + n_empalmes * perdida_empalme_db)
@@ -14,19 +14,19 @@ def perdidas_totales(longitud_km, atenuacion_db_km, n_conectores=2,
 
 def potencia_recibida(p_tx_dbm, longitud_km, atenuacion_db_km,
                       n_conectores=2, n_empalmes=0):
-    """Potencia que llega al receptor, en dBm."""
+    
     return p_tx_dbm - perdidas_totales(longitud_km, atenuacion_db_km,
                                        n_conectores, n_empalmes=n_empalmes)
 
 
 def margen(p_rx_dbm, sensibilidad_dbm):
-    """Margen en dB sobre la sensibilidad del receptor."""
+    
     return p_rx_dbm - sensibilidad_dbm
 
 
 def dibujar_perfil(p_tx_dbm, longitud_km, atenuacion_db_km,
                    sensibilidad_dbm, archivo="grafica.png"):
-    """Dibuja la potencia a lo largo de la fibra y la guarda como imagen."""
+    
     z = np.linspace(0, longitud_km, 200)
     p = p_tx_dbm - atenuacion_db_km * z
     plt.plot(z, p, label="Potencia en la fibra")
