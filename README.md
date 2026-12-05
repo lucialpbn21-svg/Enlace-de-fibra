@@ -3,6 +3,7 @@ Calculadora en Python del balance de potencia de un enlace de fibra óptica.
 
 ## ¿Qué hace?
 Calcula la potencia que llega al receptor y el margen sobre su sensibilidad, teniendo en cuenta la atenuación de la fibra, los conectores y los empalmes. También dibuja la evolución de la potencia a lo largo del enlace.
+Calcula la distancia máxima del enlace para un margen dado.
 
 ## Para ejecutarlo 
     pip install numpy matplotlib pytest 
