@@ -23,6 +23,15 @@ def margen(p_rx_dbm, sensibilidad_dbm):
     
     return p_rx_dbm - sensibilidad_dbm
 
+def distancia_maxima(p_tx_dbm, sensibilidad_dbm, atenuacion_db_km,
+                     n_conectores=2, perdida_conector_db=0.5,
+                     n_empalmes=0, perdida_empalme_db=0.1,
+                     margen_seguridad_db=0):
+                       
+    presupuesto = p_tx_dbm - sensibilidad_dbm - margen_seguridad_db
+    perdidas_fijas = (n_conectores * perdida_conector_db
+                      + n_empalmes * perdida_empalme_db)
+    return (presupuesto - perdidas_fijas) / atenuacion_db_km
 
 def dibujar_perfil(p_tx_dbm, longitud_km, atenuacion_db_km,
                    sensibilidad_dbm, archivo="grafica.png"):
